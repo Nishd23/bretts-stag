@@ -22,32 +22,23 @@ img { max-width: 100%; }
 <style>
 /* Layout: a scoreboard header for the Test, then the pub crawl drawn as a tram line with stops down the page. */
 :root {
-  --bg: #eef2ee;
-  --surface: #ffffff;
-  --ink: #142019;
-  --muted: #56655c;
-  --line: #cfd8d1;
-  --board: #0f3b2a;      /* MCG scoreboard green */
-  --board-ink: #f4f7f2;
-  --gold: #e0a526;       /* tram gold */
-  --gold-ink: #2a1d00;
-  --done: #2f7d4f;
+  /* Charming seaside colours (from the golf app) */
+  --bg: #F0FEFB;
+  --surface: #FFFFFF;
+  --ink: #0F3E46;
+  --muted: #65878B;
+  --line: #C7F6DE;
+  --board: #B3EBF2;
+  --board-ink: #0F3E46;
+  --gold: #2B8A98;
+  --gold-ink: #FFFFFF;
+  --done: #1D6874;
+  color-scheme: light;
   --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --f-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1511; --surface: #15201a; --ink: #e8efe9; --muted: #9aaba0; --line: #2a3a31;
-    --board: #0a2a1d; --board-ink: #eef4ef; --gold: #f0b93e; --gold-ink: #241800; --done: #5fbf83;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d1511; --surface: #15201a; --ink: #e8efe9; --muted: #9aaba0; --line: #2a3a31;
-  --board: #0a2a1d; --board-ink: #eef4ef; --gold: #f0b93e; --gold-ink: #241800; --done: #5fbf83;
-  color-scheme: dark;
-}
+
 /* The golf app's colour themes are applied by script as inline tokens; the scoreboard look above is the default. */
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
@@ -230,6 +221,27 @@ ol.route::before { content: ""; position: absolute; left: 21px; top: 22px; botto
 .board li .ct b { font-size: 18px; color: var(--ink); margin-right: 4px; }
 .board-note { margin: 0; color: var(--muted); font-size: 13px; }
 
+/* Day 2 journey map */
+.journey { background: var(--surface); border: 1px solid var(--line); margin-bottom: 26px; }
+.journey header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.journey h3 { font-size: 30px; font-weight: 800; text-transform: uppercase; }
+.journey header a { font-family: var(--f-mono); font-size: 13px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.maps figure { margin: 0; padding: 12px; background: var(--surface); min-width: 0; }
+.maps svg { display: block; width: 100%; height: auto; max-height: 600px; }
+.maps figcaption { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+.journey .note { margin: 0; padding: 12px 22px 16px; }
+.m-street { stroke: var(--line); stroke-width: 12; stroke-linecap: round; fill: none; }
+.m-st { fill: var(--muted); font: 600 13px var(--f-mono); }
+.m-river { stroke: color-mix(in srgb, #3f8fc9 40%, var(--surface)); stroke-width: 10; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.m-line { stroke: var(--gold); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.m-dot { fill: var(--surface); stroke: var(--gold); stroke-width: 4; }
+.m-num { fill: var(--ink); font: 600 14px var(--f-mono); text-anchor: middle; dominant-baseline: central; }
+.m-lbl { fill: var(--ink); font: 800 19px var(--f-display); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.m-sub { fill: var(--muted); font: 500 12px var(--f-mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.m-box { fill: color-mix(in srgb, var(--gold) 12%, transparent); stroke: var(--gold); stroke-width: 2; stroke-dasharray: 6 5; }
+.m-base { fill: var(--ink); }
+
 footer { padding-block: 36px 48px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: grid; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -241,7 +253,7 @@ footer .wrap { display: grid; gap: 6px; }
    <div class="hero-text">
     <div class="eyebrow">Brett's stag · Melbourne · 26–27 Dec 2026</div>
     <h1>Brett's last <span id="h1-word">innings</span></h1>
-    <p>Day one at the MCG for the Boxing Day Test. Day two is bowls in Brunswick, a crawl through Fitzroy, and a finish at the casino.</p>
+    <p>Day one at the MCG for the Boxing Day Test. Day two is bowls in Windsor, a crawl through Richmond and Fitzroy, karaoke, and a finish at the casino.</p>
     <div class="count" id="count" aria-label="Countdown to first ball">
       <div><b id="cd-d">--</b><small>Days</small></div>
       <div><b id="cd-h">--</b><small>Hrs</small></div>
@@ -252,12 +264,6 @@ footer .wrap { display: grid; gap: 6px; }
       <a href="#crawl">Day 2 · The Crawl</a>
       <a href="#putting">Putting contest</a>
     </nav>
-    <div class="look">
-      <button type="button" class="look-toggle" id="look-toggle" aria-expanded="false" aria-controls="look-panel">
-        <span class="lbl">Colours</span> <span class="dots" id="look-dots"></span> <span id="look-name">Scoreboard</span> ▾
-      </button>
-      <div class="look-panel" id="look-panel" role="radiogroup" aria-label="Site colours" hidden></div>
-    </div>
    </div>
     <figure class="player">
       <div class="photo">
@@ -383,7 +389,7 @@ footer .wrap { display: grid; gap: 6px; }
     <div class="wrap">
       <div class="dayhead">
         <div class="eyebrow">Day 2 · Sunday 27 December</div>
-        <h2>Brunswick → Fitzroy → Crown</h2>
+        <h2>Windsor → Fitzroy → Crown</h2>
       </div>
       <div class="dress">
         <div class="tag">Dress<br>code</div>
@@ -414,12 +420,20 @@ footer .wrap { display: grid; gap: 6px; }
           <li>CJ</li>
         </ul>
       </div>
+      <div class="journey">
+        <header><h3>The journey</h3><a id="route-link" href="https://www.google.com/maps" target="_blank" rel="noopener">Open full route in Google Maps</a></header>
+        <div class="maps">
+          <figure><svg id="map-all" viewBox="0 0 520 720" role="img" aria-label="Map of the Day 2 route: Windsor, Richmond, Fitzroy, then Crown in Southbank"></svg><figcaption>Whole day · Windsor to Southbank</figcaption></figure>
+          <figure><svg id="map-fitz" viewBox="0 0 520 720" role="img" aria-label="Close-up map of stops 3 to 7 in Fitzroy"></svg><figcaption>Fitzroy close-up · stops 3–7</figcaption></figure>
+        </div>
+        <p class="note">Lines join the stops in order; they aren't exact walking routes. Use Open in Maps on each stop for directions.</p>
+      </div>
       <div class="progress">
         <span id="prog-label">0 of 9 stops</span>
         <div class="bar"><i id="prog-bar"></i></div>
         <button type="button" id="reset">Reset</button>
       </div>
-      <p class="note" style="margin:0 0 22px">Tap a stop number to tick it off on your phone. Times after 2pm are a suggested pace, roughly an hour a pub, leaving Fitzroy about 7pm for karaoke at 7:30pm. It's a Sunday, so some venues close earlier than usual.</p>
+      <p class="note" style="margin:0 0 22px">Tap a stop number to tick it off on your phone. Every stop up to karaoke is booked, so keep the group moving and leave each venue on time. It's a Sunday, so some venues close earlier than usual.</p>
 
       <ol class="route" id="route"></ol>
     </div>
@@ -469,35 +483,35 @@ footer .wrap { display: grid; gap: 6px; }
 
 <script>
 const STOPS = [
-  { name: "Brunswick Bowls Club", img: "img/venues/bowls.jpg", credit: "Brunswick Bowling Club", creditUrl: "https://brunswickbowlingclub.com.au", web: "https://brunswickbowlingclub.com.au", time: "12:00–2:00pm", booked: true,
-    addr: "104–106 Victoria St, Brunswick East VIC 3057",
-    desc: "Booked. Barefoot bowls on one of Melbourne's oldest greens to start the day.",
-    leg: "Taxi or rideshare to Fitzroy · about 10 min" },
-  { name: "Punters Club", img: "img/venues/punters.jpg", credit: "Punters Club", creditUrl: "https://www.puntersclubfitzroy.com", web: "https://www.puntersclubfitzroy.com", time: "2:30pm",
-    addr: "376 Brunswick St, Fitzroy VIC 3065",
-    desc: "The old live-music institution, reopened in 2024 on the former Kewpie site.",
-    leg: "Walk south down Brunswick St to Johnston St" },
-  { name: "The Provincial", img: "img/venues/provincial.jpg", credit: "The Provincial Hotel", creditUrl: "https://provincialhotel.com.au", web: "https://provincialhotel.com.au", time: "3:30pm",
+  { name: "Melbourne Bowling Club", lat: -37.8556, lng: 144.9925, web: "https://melbournebowlingclub.com", time: "12:30–2:15pm", booked: true,
+    addr: "138 Union St, Windsor VIC 3181",
+    desc: "Booked. Barefoot bowls at Australia's oldest bowling club (est. 1864), where Crackerjack was filmed.",
+    leg: "Taxi or rideshare to Richmond · about 10 min" },
+  { name: "Union House", lat: -37.8253, lng: 144.9940, web: "https://www.broadsheet.com.au/melbourne/richmond/bars/union-house", webLabel: "Venue info", time: "2:30–3:15pm", booked: true,
+    addr: "270 Swan St, Richmond VIC 3121",
+    desc: "Booked. Heritage-listed pub on Swan St with a rooftop terrace bar.",
+    leg: "Taxi or rideshare to Fitzroy · about 10–15 min" },
+  { name: "The Provincial", lat: -37.7985, lng: 144.9783, img: "img/venues/provincial.jpg", credit: "The Provincial Hotel", creditUrl: "https://provincialhotel.com.au", web: "https://provincialhotel.com.au", time: "3:30–4:30pm", booked: true,
     addr: "299 Brunswick St, Fitzroy VIC 3065",
     desc: "On the Johnston St corner, with a rooftop bar.",
     leg: "Walk south-east to Napier St" },
-  { name: "Napier Hotel", img: "img/venues/napier.jpg", credit: "Johntorcasio, CC BY-SA 4.0, Wikimedia Commons", creditUrl: "https://commons.wikimedia.org/wiki/File:The_Napier_Hotel.jpg", web: "https://thenapierhotel.com", time: "4:30pm",
+  { name: "Napier Hotel", lat: -37.8010, lng: 144.9815, img: "img/venues/napier.jpg", credit: "Johntorcasio, CC BY-SA 4.0, Wikimedia Commons", creditUrl: "https://commons.wikimedia.org/wiki/File:The_Napier_Hotel.jpg", web: "https://thenapierhotel.com", time: "4:30–5:30pm", booked: true,
     addr: "210 Napier St, Fitzroy VIC 3065",
     desc: "1916 corner pub, diagonally across from Fitzroy Town Hall.",
     leg: "Walk south to Gertrude St" },
-  { name: "Builders Arms Hotel", img: "img/venues/builders.jpg", credit: "Builders Arms Hotel", creditUrl: "https://buildersarmshotel.com.au", web: "https://buildersarmshotel.com.au", time: "5:30pm",
+  { name: "Builders Arms Hotel", lat: -37.8062, lng: 144.9846, img: "img/venues/builders.jpg", credit: "Builders Arms Hotel", creditUrl: "https://buildersarmshotel.com.au", web: "https://buildersarmshotel.com.au", time: "5:30–6:30pm", booked: true,
     addr: "211 Gertrude St, Fitzroy VIC 3065",
     desc: "Trading since the 1850s, on the corner of Gertrude and Gore streets.",
     leg: "A few doors along Gertrude St" },
-  { name: "Fitzroy Beer Garden", img: "img/venues/beergarden.jpg", credit: "The Fitzroy Beer Garden", creditUrl: "https://www.thefbg.com.au", web: "https://www.thefbg.com.au", time: "6:30pm",
+  { name: "Fitzroy Beer Garden", lat: -37.8061, lng: 144.9858, img: "img/venues/beergarden.jpg", credit: "The Fitzroy Beer Garden", creditUrl: "https://www.thefbg.com.au", web: "https://www.thefbg.com.au", time: "6:30–7:30pm", booked: true,
     addr: "243–245 Gertrude St, Fitzroy VIC 3065",
     desc: "Leafy garden out the back. Sunday close has been listed as 10pm.",
-    leg: "Taxi or rideshare into the CBD" },
-  { name: "Karaoke Upstairs", time: "7:30pm",
-    addr: "Melbourne CBD · address TBC",
-    desc: "Warm up the vocal cords. Brett opens the batting on the mic.",
+    leg: "Walk north up Brunswick St · about 15 min" },
+  { name: "Near & Far", lat: -37.7966, lng: 144.9780, web: "https://www.broadsheet.com.au/melbourne/fitzroy/bars/near-far", webLabel: "Venue info", time: "7:30pm", booked: true,
+    addr: "373 Brunswick St, Fitzroy VIC 3065",
+    desc: "Booked for karaoke. Warm up the vocal cords. Brett opens the batting on the mic.",
     leg: "Taxi or rideshare to Southbank" },
-  { name: "Crown Casino", img: "img/venues/crown.jpg", credit: "John Torcasio, CC BY-SA 4.0, Wikimedia Commons", creditUrl: "https://commons.wikimedia.org/wiki/File:Crown_Casino_Towers.jpg", web: "https://www.crownmelbourne.com.au", time: "9:30pm →", final: true,
+  { name: "Crown Casino", lat: -37.8235, lng: 144.9580, img: "img/venues/crown.jpg", credit: "John Torcasio, CC BY-SA 4.0, Wikimedia Commons", creditUrl: "https://commons.wikimedia.org/wiki/File:Crown_Casino_Towers.jpg", web: "https://www.crownmelbourne.com.au", time: "9:30pm →", final: true,
     addr: "8 Whiteman St, Southbank VIC 3006",
     desc: "The last stop. Set a limit before you walk in.",
     leg: "" }
@@ -552,6 +566,62 @@ document.getElementById("reset").addEventListener("click", () => {
 });
 render();
 
+// Day 2 journey maps, drawn as SVG from each stop's coordinates.
+{
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const up = t => esc(String(t).toUpperCase());
+  const BASE = { lat: -37.8077, lng: 144.9590 };
+  const RIVER = [[-37.8215,144.9450],[-37.8200,144.9560],[-37.8195,144.9640],[-37.8192,144.9700],[-37.8215,144.9760],[-37.8250,144.9810],[-37.8275,144.9870],[-37.8305,144.9930],[-37.8345,144.9975],[-37.8395,145.0010]];
+  const proj = (b, W, H, pad) => {
+    const c = Math.cos((b.n + b.s) / 2 * Math.PI / 180);
+    const k = Math.min((W - 2 * pad) / ((b.e - b.w) * c), (H - 2 * pad) / (b.n - b.s));
+    const ox = (W - (b.e - b.w) * c * k) / 2, oy = (H - (b.n - b.s) * k) / 2;
+    return (lat, lng) => [ox + (lng - b.w) * c * k, oy + (b.n - lat) * k];
+  };
+  const label = (x, y, l, s) => {
+    const tx = x + (l.dx || 0), ty = y + (l.dy || 0);
+    return `<text class="m-lbl" x="${tx}" y="${ty}" text-anchor="${l.a || "start"}">${up(l.t)}</text>` +
+      (s ? `<text class="m-sub" x="${tx}" y="${ty + 17}" text-anchor="${l.a || "start"}">${esc(s)}</text>` : "");
+  };
+  const dot = (x, y, n) => `<circle class="m-dot" cx="${x}" cy="${y}" r="15"/><text class="m-num" x="${x}" y="${y}">${n}</text>`;
+
+  // Whole day
+  const P = proj({ n: -37.7930, s: -37.8600, w: 144.9520, e: 145.0010 }, 520, 720, 34);
+  const pts = STOPS.map(s => P(s.lat, s.lng));
+  const fz = pts.slice(2, 7);
+  const bx = Math.min(...fz.map(p => p[0])) - 14, by = Math.min(...fz.map(p => p[1])) - 14;
+  const bw = Math.max(...fz.map(p => p[0])) + 14 - bx, bh = Math.max(...fz.map(p => p[1])) + 14 - by;
+  const [bcx, bcy] = P(BASE.lat, BASE.lng);
+  const OV = { 0: { dx: -24, dy: 6, a: "end" }, 1: { dx: -24, dy: 6, a: "end" }, 7: { dx: 0, dy: 40, a: "start" } };
+  let a = `<polyline class="m-river" points="${RIVER.map(r => P(r[0], r[1]).join(",")).join(" ")}"/>`;
+  const rl = P(-37.8205, 144.9605);
+  a += `<text class="m-st" x="${rl[0]}" y="${rl[1] - 12}">Yarra River</text>`;
+  a += `<rect class="m-box" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"/>`;
+  a += `<polyline class="m-line" points="${pts.map(p => p.join(",")).join(" ")}"/>`;
+  a += `<rect class="m-base" x="${bcx - 7}" y="${bcy - 7}" width="14" height="14"/>`;
+  a += label(bcx, bcy, { t: "Base camp", dx: 14, dy: -6 }, "Little Drifter");
+  fz.forEach(p => { a += `<circle class="m-dot" cx="${p[0]}" cy="${p[1]}" r="6"/>`; });
+  a += label(bx + bw, by + bh / 2, { t: "Fitzroy", dx: 12, dy: -4 }, "Stops 3–7");
+  [0, 1, 7].forEach(i => { a += dot(pts[i][0], pts[i][1], i + 1) + label(pts[i][0], pts[i][1], { t: STOPS[i].name, ...OV[i] }, STOPS[i].time); });
+  document.getElementById("map-all").innerHTML = a;
+
+  // Fitzroy close-up
+  const F = proj({ n: -37.7948, s: -37.8078, w: 144.9712, e: 144.9878 }, 520, 720, 30);
+  const street = (p1, p2) => { const A = F(...p1), B = F(...p2); return `<line class="m-street" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`; };
+  let f = street([-37.7948, 144.9778], [-37.8078, 144.9792]) + street([-37.7985, 144.9752], [-37.7985, 144.9878]) +
+    street([-37.8062, 144.9752], [-37.8062, 144.9878]) + street([-37.7948, 144.9813], [-37.8078, 144.9819]);
+  const st = (t, lat, lng, rot) => { const [x, y] = F(lat, lng); return `<text class="m-st" x="${x}" y="${y}"${rot ? ` transform="rotate(-90 ${x} ${y})"` : ""}>${t}</text>`; };
+  f += st("Brunswick St", -37.8050, 144.9795, true) + st("Napier St", -37.7972, 144.9824, true) +
+    st("Johnston St", -37.7980, 144.9832) + st("Gertrude St", -37.8070, 144.9716);
+  const fp = STOPS.map(s => F(s.lat, s.lng));
+  f += `<polyline class="m-line" points="${fp.slice(2, 7).map(p => p.join(",")).join(" ")}"/>`;
+  const FL = { 2: { dx: -24, dy: 6, a: "end" }, 3: { dx: 24, dy: 6 }, 4: { dx: -24, dy: 2, a: "end" }, 5: { dx: 20, dy: 58, a: "end" }, 6: { dx: -24, dy: -8, a: "end" } };
+  [2, 3, 4, 5, 6].forEach(i => { f += dot(fp[i][0], fp[i][1], i + 1) + label(fp[i][0], fp[i][1], { t: STOPS[i].name, ...FL[i] }, STOPS[i].time); });
+  document.getElementById("map-fitz").innerHTML = f;
+
+  document.getElementById("route-link").href = "https://www.google.com/maps/dir/" + STOPS.map(s => encodeURIComponent(s.name + ", " + s.addr)).join("/");
+}
+
 // First ball: 26 Dec 2026, 10:30am AEDT (UTC+11)
 const FIRST_BALL = Date.UTC(2026, 11, 25, 23, 30);
 function tick() {
@@ -565,8 +635,7 @@ function tick() {
 }
 tick(); setInterval(tick, 30000);
 
-// Colour themes from the golf app (Balls Deep), remembered per viewer.
-// "Scoreboard" is the site's own green-and-gold look and follows light/dark mode.
+/* Theme picker removed: the site always uses its Scoreboard look.
 const APP_THEMES = [{"id":"classic-blue","name":"Classic blue","sw":["#202D4D","#7CB4D5","#DCEBF5","#FFFFFF"],"v":{"bg":"#F4F7FA","surface":"#FFFFFF","ink":"#15233F","muted":"#6A7486","line":"#CFE3F2","board":"#202D4D","board-ink":"#FFFFFF","gold":"#7CB4D5","gold-ink":"#15233F","done":"#1F3B66"}},{"id":"alchemical-reaction","name":"Alchemical reaction","sw":["#9D00FF","#DE811D","#6BFF00","#5B8040"],"v":{"bg":"#D3FFB3","surface":"#FFFFFF","ink":"#61009E","muted":"#8C61A6","line":"#8AFF36","board":"#DE811D","board-ink":"#490077","gold":"#61009E","gold-ink":"#FFFFFF","done":"#9D00FF"}},{"id":"blooming-romance","name":"Blooming romance","sw":["#660033","#E673AC","#469110","#00520A"],"v":{"bg":"#F8D5E6","surface":"#FFFFFF","ink":"#420021","muted":"#87516C","line":"#EB90BD","board":"#469110","board-ink":"#320019","gold":"#660033","gold-ink":"#FFFFFF","done":"#660033"}},{"id":"blue-eclipse","name":"Blue eclipse","sw":["#272757","#8686AC","#505081","#0F0E47"],"v":{"bg":"#DBDBE6","surface":"#FFFFFF","ink":"#0A092E","muted":"#595974","line":"#A0A0BD","board":"#505081","board-ink":"#FFFFFF","gold":"#B0B0C9","gold-ink":"#0A092E","done":"#0F0E47"}},{"id":"bubblegum-pop","name":"Bubblegum pop","sw":["#FF69B4","#069494","#FFFFFF","#00F0FF"],"v":{"bg":"#FFFFFF","surface":"#FFFFFF","ink":"#034A4A","muted":"#638F8F","line":"#FFFFFF","board":"#00F0FF","board-ink":"#034A4A","gold":"#068989","gold-ink":"#FFFFFF","done":"#057E7E"}},{"id":"burnt-sienna","name":"Burnt sienna","sw":["#E35336","#F5F5DC","#F4A460","#A0522D"],"v":{"bg":"#FCFCF5","surface":"#FFFFFF","ink":"#63321C","muted":"#9D7F6E","line":"#F7F7E4","board":"#F4A460","board-ink":"#63321C","gold":"#63321C","gold-ink":"#FFFFFF","done":"#A0522D"}},{"id":"cactus-flower","name":"Cactus flower","sw":["#E491A6","#845763","#92E4BA","#90C67F"],"v":{"bg":"#DEF7EA","surface":"#FFFFFF","ink":"#563940","muted":"#8A8181","line":"#A9EAC8","board":"#90C67F","board-ink":"#563940","gold":"#563940","gold-ink":"#FFFFFF","done":"#845763"}},{"id":"california-beaches","name":"California beaches","sw":["#FFC067","#66F4FF","#66C4FF","#7D99AA"],"v":{"bg":"#D1FCFF","surface":"#FFFFFF","ink":"#37434B","muted":"#72898F","line":"#86F6FF","board":"#FFC067","board-ink":"#37434B","gold":"#596D7A","gold-ink":"#FFFFFF","done":"#596D7A"}},{"id":"cappuccino","name":"Cappuccino","sw":["#D6B588","#C6C0B9","#705E46","#422701"],"v":{"bg":"#EEECEA","surface":"#FFFFFF","ink":"#2B1901","muted":"#75695A","line":"#D2CDC8","board":"#D6B588","board-ink":"#2B1901","gold":"#705E46","gold-ink":"#FFFFFF","done":"#422701"}},{"id":"seaside","name":"Charming seaside","sw":["#B3EBF2","#85D1DB","#B6F2D1","#C9FDF2"],"v":{"bg":"#F0FEFB","surface":"#FFFFFF","ink":"#0F3E46","muted":"#65878B","line":"#C7F6DE","board":"#B3EBF2","board-ink":"#0F3E46","gold":"#2B8A98","gold-ink":"#FFFFFF","done":"#1D6874"}},{"id":"cherry-blossom","name":"Cherry blossom","sw":["#F2C7C7","#FFFFFF","#D5F3D8","#FFB7C5"],"v":{"bg":"#FFFFFF","surface":"#FFFFFF","ink":"#523B3F","muted":"#948588","line":"#FFFFFF","board":"#D5F3D8","board-ink":"#523B3F","gold":"#8C656C","gold-ink":"#FFFFFF","done":"#8C656C"}},{"id":"chili-spice","name":"Chili spice","sw":["#CD1C18","#FFA896","#9B1313","#38000A"],"v":{"bg":"#FFE5E0","surface":"#FFFFFF","ink":"#240007","muted":"#775759","line":"#FFBAAC","board":"#CD1C18","board-ink":"#FFFFFF","gold":"#38000A","gold-ink":"#FFFFFF","done":"#38000A"}},{"id":"chocolate-truffle","name":"Chocolate truffle","sw":["#713600","#C05800","#FDFBD4","#38240D"],"v":{"bg":"#FEFEF2","surface":"#FFFFFF","ink":"#241708","muted":"#776F61","line":"#FDFCDD","board":"#C05800","board-ink":"#020100","gold":"#38240D","gold-ink":"#FFFFFF","done":"#38240D"}},{"id":"classic","name":"Classic green","sw":["#166534","#16a34a","#d1fae0","#ffffff"],"v":{"bg":"#f9fafb","surface":"#FFFFFF","ink":"#0b3d20","muted":"#658573","line":"#CEF8DD","board":"#ffffff","board-ink":"#166534","gold":"#16a34a","gold-ink":"#0b3d20","done":"#166534"}},{"id":"cool-revival","name":"Cool revival","sw":["#00FFFF","#00AEFF","#00DE94","#00FF52"],"v":{"bg":"#B3FFFF","surface":"#FFFFFF","ink":"#004464","muted":"#448B9F","line":"#36FFFF","board":"#00FF52","board-ink":"#004464","gold":"#006EA1","gold-ink":"#FFFFFF","done":"#006EA1"}},{"id":"cotton-candy-skies","name":"Cotton candy skies","sw":["#B298E7","#B8E3E9","#F5B8D5","#F9BEDD"],"v":{"bg":"#EAF7F8","surface":"#FFFFFF","ink":"#453B5A","muted":"#848296","line":"#C7E9EE","board":"#F9BEDD","board-ink":"#453B5A","gold":"#77659A","gold-ink":"#FFFFFF","done":"#77659A"}},{"id":"country-garden","name":"Country garden","sw":["#FFFFE3","#DBD4FF","#808034","#723480"],"v":{"bg":"#FFFFF7","surface":"#FFFFFF","ink":"#4A2253","muted":"#8F7691","line":"#FFFFE9","board":"#DBD4FF","board-ink":"#4A2253","gold":"#723480","gold-ink":"#FFFFFF","done":"#723480"}},{"id":"desert-dusk","name":"Desert dusk","sw":["#A2574F","#E68057","#BF7587","#993A8B"],"v":{"bg":"#F8D9CD","surface":"#FFFFFF","ink":"#63265A","muted":"#9C6A86","line":"#EB9B7A","board":"#BF7587","board-ink":"#361532","gold":"#63265A","gold-ink":"#FFFFFF","done":"#993A8B"}},{"id":"electric-fusion","name":"Electric fusion","sw":["#00F0FF","#00FF81","#FFA900","#FF6800"],"v":{"bg":"#B3FFD9","surface":"#FFFFFF","ink":"#702E00","muted":"#897D52","line":"#36FF9B","board":"#00F0FF","board-ink":"#702E00","gold":"#B54A00","gold-ink":"#FFFFFF","done":"#B54A00"}},{"id":"electric-kiwi","name":"Electric kiwi","sw":["#CCFF00","#FFFF00","#DFFF00","#000000"],"v":{"bg":"#FFFFB3","surface":"#FFFFFF","ink":"#000000","muted":"#616144","line":"#FFFF36","board":"#DFFF00","board-ink":"#000000","gold":"#000000","gold-ink":"#FFFFFF","done":"#000000"}},{"id":"electropop","name":"Electropop","sw":["#CCFF00","#FF6B00","#F900FF","#5200FF"],"v":{"bg":"#F0FFB3","surface":"#FFFFFF","ink":"#3500A6","muted":"#7C61AB","line":"#D7FF36","board":"#FF6B00","board-ink":"#300095","gold":"#3500A6","gold-ink":"#FFFFFF","done":"#5200FF"}},{"id":"evening-rose","name":"Evening rose","sw":["#DCA1A1","#996666","#8E4585","#4A4A4A"],"v":{"bg":"#F5E3E3","surface":"#FFFFFF","ink":"#303030","muted":"#7B7474","line":"#E4B5B5","board":"#996666","board-ink":"#FFFFFF","gold":"#FFFFFF","gold-ink":"#303030","done":"#4A4A4A"}},{"id":"fireworks","name":"Fireworks","sw":["#ED2100","#E88A38","#960016","#BF00AC"],"v":{"bg":"#F8DCC3","surface":"#FFFFFF","ink":"#62000E","muted":"#9B5453","line":"#EDA362","board":"#ED2100","board-ink":"#180003","gold":"#62000E","gold-ink":"#FFFFFF","done":"#960016"}},{"id":"fresh-peach","name":"Fresh peach","sw":["#FFD3AC","#FFB5AB","#E39A7B","#DBB06B"],"v":{"bg":"#FFF2E6","surface":"#FFFFFF","ink":"#573B2F","muted":"#978175","line":"#FFDCBD","board":"#FFB5AB","board-ink":"#573B2F","gold":"#8D5F4C","gold-ink":"#FFFFFF","done":"#8D5F4C"}},{"id":"freshly-squeezed","name":"Freshly squeezed","sw":["#FFBF00","#F2CF7E","#FFE642","#FF7900"],"v":{"bg":"#FFF8C6","surface":"#FFFFFF","ink":"#683200","muted":"#A17D4B","line":"#FFEB6A","board":"#F2CF7E","board-ink":"#683200","gold":"#B35500","gold-ink":"#FFFFFF","done":"#B35500"}},{"id":"glowing-horizon","name":"Glowing horizon","sw":["#FFB343","#42EAFF","#4272FF","#FF7E42"],"v":{"bg":"#C6F9FF","surface":"#FFFFFF","ink":"#223D87","muted":"#6084B5","line":"#6AEFFF","board":"#FFB343","board-ink":"#223D87","gold":"#223D87","gold-ink":"#FFFFFF","done":"#3862DB"}},{"id":"golden-hour","name":"Golden hour","sw":["#FFBF00","#CFB53B","#E0B0FF","#ECEBC8"],"v":{"bg":"#F9F9EF","surface":"#FFFFFF","ink":"#494015","muted":"#8C8668","line":"#F0EFD4","board":"#FFBF00","board-ink":"#494015","gold":"#7C6D23","gold-ink":"#FFFFFF","done":"#7C6D23"}},{"id":"golden-taupe","name":"Golden taupe","sw":["#D4AF37","#BDB76B","#FDFBD4","#CE8946"],"v":{"bg":"#FEFEF2","surface":"#FFFFFF","ink":"#56391D","muted":"#96846E","line":"#FDFCDD","board":"#BDB76B","board-ink":"#56391D","gold":"#56391D","gold-ink":"#FFFFFF","done":"#9B6735"}},{"id":"green-juice","name":"Green juice","sw":["#4CBB17","#48872B","#39542C","#293325"],"v":{"bg":"#C9EBB9","surface":"#FFFFFF","ink":"#1B2118","muted":"#5D6E55","line":"#72C948","board":"#48872B","board-ink":"#040504","gold":"#1B2118","gold-ink":"#FFFFFF","done":"#293325"}},{"id":"guava","name":"Guava","sw":["#FF8559","#FFB578","#E65447","#CF5376"],"v":{"bg":"#FFE9D7","surface":"#FFFFFF","ink":"#6D2C3E","muted":"#A47478","line":"#FFC595","board":"#FF8559","board-ink":"#622838","gold":"#6D2C3E","gold-ink":"#FFFFFF","done":"#A7445F"}},{"id":"hydrangea","name":"Hydrangea","sw":["#FF8DA1","#FFC2BA","#FF9CE9","#AD56C4"],"v":{"bg":"#FFEDEA","surface":"#FFFFFF","ink":"#5B2E68","muted":"#997799","line":"#FFCFC8","board":"#FF9CE9","board-ink":"#5B2E68","gold":"#5B2E68","gold-ink":"#FFFFFF","done":"#944AA7"}},{"id":"ink-wash","name":"Ink wash","sw":["#4A4A4A","#CBCBCB","#FFFFE3","#6D8196"],"v":{"bg":"#FFFFF7","surface":"#FFFFFF","ink":"#303030","muted":"#7F7F7C","line":"#FFFFE9","board":"#CBCBCB","board-ink":"#303030","gold":"#4A4A4A","gold-ink":"#FFFFFF","done":"#4A4A4A"}},{"id":"iris-garden","name":"Iris garden","sw":["#A47DAB","#692475","#82AB7D","#6A6B4E"],"v":{"bg":"#DAE6D8","surface":"#FFFFFF","ink":"#44174C","muted":"#7D6681","line":"#9CBD98","board":"#A47DAB","board-ink":"#36123D","gold":"#44174C","gold-ink":"#FFFFFF","done":"#692475"}},{"id":"lavender-fields","name":"Lavender fields","sw":["#FDFBD4","#BDB96A","#C1BFFF","#CF6DFC"],"v":{"bg":"#FEFEF2","surface":"#FFFFFF","ink":"#5B306F","muted":"#997EA1","line":"#FDFCDD","board":"#C1BFFF","board-ink":"#5B306F","gold":"#5B306F","gold-ink":"#FFFFFF","done":"#9B52BD"}},{"id":"lotus-garden","name":"Lotus garden","sw":["#ADEBB3","#FF857A","#EBAEE6","#6B403C"],"v":{"bg":"#E6F9E8","surface":"#FFFFFF","ink":"#462A27","muted":"#837970","line":"#BEEFC3","board":"#EBAEE6","board-ink":"#462A27","gold":"#6B403C","gold-ink":"#FFFFFF","done":"#6B403C"}},{"id":"lush-forest","name":"Lush forest","sw":["#2E6F40","#CFFFDC","#68BA7F","#253D2C"],"v":{"bg":"#F1FFF5","surface":"#FFFFFF","ink":"#18281D","muted":"#6A7A6F","line":"#D9FFE4","board":"#68BA7F","board-ink":"#18281D","gold":"#253D2C","gold-ink":"#FFFFFF","done":"#253D2C"}},{"id":"mango-popsicle","name":"Mango popsicle","sw":["#F2B949","#FDD377","#F2E829","#F27430"],"v":{"bg":"#FBF8BF","surface":"#FFFFFF","ink":"#6A3315","muted":"#A17E56","line":"#F5ED56","board":"#FDD377","board-ink":"#6A3315","gold":"#AD5322","gold-ink":"#FFFFFF","done":"#AD5322"}},{"id":"mossy-hollow","name":"Mossy hollow","sw":["#636B2F","#BAC095","#D4DE95","#3D4127"],"v":{"bg":"#F2F5DF","surface":"#FFFFFF","ink":"#282A19","muted":"#757764","line":"#DDE5AB","board":"#BAC095","board-ink":"#282A19","gold":"#636B2F","gold-ink":"#FFFFFF","done":"#3D4127"}},{"id":"neon-jungle","name":"Neon jungle","sw":["#89F336","#38A711","#F23598","#A835F2"],"v":{"bg":"#DCFBC3","surface":"#FFFFFF","ink":"#5D1D87","muted":"#8D719E","line":"#A2F560","board":"#38A711","board-ink":"#3C1358","gold":"#5D1D87","gold-ink":"#FFFFFF","done":"#9730DA"}},{"id":"sands","name":"Night sands","sw":["#CBBD93","#FAE8B4","#80775C","#574A24"],"v":{"bg":"#FEF9EC","surface":"#FFFFFF","ink":"#3A3118","muted":"#847D69","line":"#FBEDC5","board":"#CBBD93","board-ink":"#3A3118","gold":"#6B6040","gold-ink":"#FFFFFF","done":"#574A24"}},{"id":"photograph","name":"Old photograph","sw":["#FDFBD4","#D9D7B6","#878672","#545333"],"v":{"bg":"#FEFDEB","surface":"#FFFFFF","ink":"#33321F","muted":"#807F6D","line":"#F4F3D3","board":"#D9D7B6","board-ink":"#33321F","gold":"#6B6A4A","gold-ink":"#FFFFFF","done":"#545333"}},{"id":"pistachio-dream","name":"Pistachio dream","sw":["#80EF80","#E3F0A3","#BADBA2","#42D674"],"v":{"bg":"#F7FBE3","surface":"#FFFFFF","ink":"#174B29","muted":"#6C8E70","line":"#E9F3B6","board":"#80EF80","board-ink":"#174B29","gold":"#288046","gold-ink":"#FFFFFF","done":"#288046"}},{"id":"luxury","name":"Quiet luxury","sw":["#F7E6CA","#E8D59E","#D9BBB0","#AD9C8E"],"v":{"bg":"#FCF6EC","surface":"#FFFFFF","ink":"#3F362F","muted":"#877F77","line":"#F4E5C6","board":"#F7E6CA","board-ink":"#3F362F","gold":"#8A7A6D","gold-ink":"#FFFFFF","done":"#6B5D52"}},{"id":"retro-sunset","name":"Retro sunset","sw":["#BE5103","#FFCE1B","#069494","#B7410E"],"v":{"bg":"#FFF0BB","surface":"#FFFFFF","ink":"#712809","muted":"#A7744D","line":"#FFD84B","board":"#069494","board-ink":"#331204","gold":"#FFFFFF","gold-ink":"#712809","done":"#B7410E"}},{"id":"sharp-edge","name":"Sharp edge","sw":["#898989","#D9D9D9","#FF4D4D","#4DFFBC"],"v":{"bg":"#CAFFEB","surface":"#FFFFFF","ink":"#414141","muted":"#758982","line":"#73FFCA","board":"#D9D9D9","board-ink":"#414141","gold":"#6E6E6E","gold-ink":"#FFFFFF","done":"#6E6E6E"}},{"id":"space-berries","name":"Space berries","sw":["#FD3DB5","#FFB8DC","#FB6A2C","#8C1946"],"v":{"bg":"#FFEAF5","surface":"#FFFFFF","ink":"#5B102E","muted":"#99637A","line":"#FFC7E4","board":"#FB6A2C","board-ink":"#5B102E","gold":"#8C1946","gold-ink":"#FFFFFF","done":"#8C1946"}},{"id":"spiced-chai","name":"Spiced chai","sw":["#FDFBD4","#D47E30","#8D5A2B","#825E34"],"v":{"bg":"#FEFEF2","surface":"#FFFFFF","ink":"#553D22","muted":"#958671","line":"#FDFCDD","board":"#D47E30","board-ink":"#372816","gold":"#553D22","gold-ink":"#FFFFFF","done":"#825E34"}},{"id":"stormy-morning","name":"Stormy morning","sw":["#6A89A7","#BDDDFC","#88BDF2","#384959"],"v":{"bg":"#EBF5FE","surface":"#FFFFFF","ink":"#242F3A","muted":"#707A84","line":"#CBE4FD","board":"#88BDF2","board-ink":"#242F3A","gold":"#384959","gold-ink":"#FFFFFF","done":"#384959"}},{"id":"sunny-day","name":"Sunny day","sw":["#FFBF00","#807040","#007EFF","#2400FF"],"v":{"bg":"#FFECB3","surface":"#FFFFFF","ink":"#1700A6","muted":"#6F5AAB","line":"#FFCD36","board":"#007EFF","board-ink":"#0D005B","gold":"#1700A6","gold-ink":"#FFFFFF","done":"#2400FF"}},{"id":"tuscan-sunset","name":"Tuscan sunset","sw":["#E35336","#FFD3AC","#9988A1","#8A2B0E"],"v":{"bg":"#FFF2E6","surface":"#FFFFFF","ink":"#5A1C09","muted":"#996D5D","line":"#FFDCBD","board":"#9988A1","board-ink":"#441507","gold":"#5A1C09","gold-ink":"#FFFFFF","done":"#8A2B0E"}},{"id":"watermelon-splash","name":"Watermelon splash","sw":["#FC6C85","#89F336","#4A4A4A","#ADEBB3"],"v":{"bg":"#E6F9E8","surface":"#FFFFFF","ink":"#303030","muted":"#757C76","line":"#BEEFC3","board":"#89F336","board-ink":"#303030","gold":"#4A4A4A","gold-ink":"#FFFFFF","done":"#4A4A4A"}},{"id":"wildflowers","name":"Wildflowers","sw":["#A8DCAB","#519755","#DBAAA7","#BE91BE"],"v":{"bg":"#E5F5E6","surface":"#FFFFFF","ink":"#264728","muted":"#6F8970","line":"#BAE4BD","board":"#DBAAA7","board-ink":"#264728","gold":"#264728","gold-ink":"#FFFFFF","done":"#3E7341"}},{"id":"yacht","name":"Yacht club","sw":["#F2F0EF","#BBBDBC","#245F73","#733E24"],"v":{"bg":"#F2F0EF","surface":"#FFFFFF","ink":"#173D4A","muted":"#6A8189","line":"#DEDFDE","board":"#245F73","board-ink":"#FFFFFF","gold":"#BBBDBC","gold-ink":"#173D4A","done":"#245F73"}},{"id":"lemon","name":"Zesty lemon","sw":["#FFFF66","#FFE566","#D6D58B","#B3B347"],"v":{"bg":"#FFFFE8","surface":"#FFFFFF","ink":"#3D3D12","muted":"#878763","line":"#FFFF8D","board":"#FFFF66","board-ink":"#3D3D12","gold":"#8A8A2E","gold-ink":"#FFFFFF","done":"#66661F"}}];
 const TOKENS = ["bg", "surface", "ink", "muted", "line", "board", "board-ink", "gold", "gold-ink", "done"];
 const SCOREBOARD = { id: "scoreboard", name: "Scoreboard", sw: ["#0f3b2a", "#e0a526", "#eef2ee", "#ffffff"] };
@@ -599,9 +668,8 @@ panel.addEventListener("click", e => {
   const b = e.target.closest("button[data-id]");
   if (b) applyTheme(b.dataset.id);
 });
-let savedTheme = "scoreboard";
-try { savedTheme = localStorage.getItem(LOOK_KEY) || "scoreboard"; } catch (e) {}
-applyTheme(savedTheme);
+*/
+try { localStorage.removeItem("stag-colours"); } catch (e) {}
 
 // --- Putting contest (same game as the BBBO site) ---
 const PLAYERS = { brett: "Brett", nish: "Nish", moo: "Moo", zoeeh: "ZOeeh", dnice: "D-Nice", cj: "CJ", louis: "Louis",
